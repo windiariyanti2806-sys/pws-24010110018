@@ -1,0 +1,395 @@
+{
+  "info": {
+    "name": "REST API Wilayah - Tugas 1 & 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "province_id",
+      "value": "19",
+      "type": "string"
+    },
+    {
+      "key": "city_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "district_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "City",
+      "item": [
+        {
+          "name": "Daftar City (paginasi 10, urut kode)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/cities?page=1&per_page=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cities"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar City per Province",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/provinces/{{province_id}}/cities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "provinces",
+                "{{province_id}}",
+                "cities"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail City beserta induk",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/cities/{{city_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{city_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah City",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"province_id\": 19,\n  \"code\": \"5301\",\n  \"name\": \"Kabupaten Kupang\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cities"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah City (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"province_id\": 19,\n  \"code\": \"5301\",\n  \"name\": \"Kabupaten Kupang Update\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cities/{{city_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{city_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah City (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kabupaten Kupang Patch\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cities/{{city_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{city_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus City (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/cities/{{city_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{city_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "District",
+      "item": [
+        {
+          "name": "Daftar District (paginasi 10, urut kode)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/districts?page=1&per_page=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "districts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar District per City",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/cities/{{city_id}}/districts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{city_id}}",
+                "districts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail District beserta induk",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/districts/{{district_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "districts",
+                "{{district_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah District",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city_id\": 1,\n  \"code\": \"530101\",\n  \"name\": \"Kecamatan Contoh\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/districts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "districts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah District (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city_id\": 1,\n  \"code\": \"530101\",\n  \"name\": \"Kecamatan Contoh Update\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/districts/{{district_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "districts",
+                "{{district_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah District (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kecamatan Contoh Patch\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/districts/{{district_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "districts",
+                "{{district_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus District (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/districts/{{district_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "districts",
+                "{{district_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
