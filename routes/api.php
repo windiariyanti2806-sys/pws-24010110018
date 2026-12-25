@@ -26,7 +26,18 @@ Route::middleware('auth:api')->group(function () {
         ->middleware('can:manage-provinces');
 });
 
-Route::apiResource('cities', CityController::class);
-Route::apiResource('districts', DistrictController::class);
-Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
-Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
+Route::middleware('auth:api')->group(function () {
+    Route::apiResource('cities', CityController::class)
+        ->only(['index', 'show']);
+    Route::apiResource('districts', DistrictController::class)
+        ->only(['index', 'show']);
+    Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
+    Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
+
+    Route::middleware('can:manage-regions')->group(function () {
+        Route::apiResource('cities', CityController::class)
+            ->except(['index', 'show']);
+        Route::apiResource('districts', DistrictController::class)
+            ->except(['index', 'show']);
+    });
+});
