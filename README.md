@@ -41,11 +41,11 @@
 ### Restore berhasil (200)
 
 ```json
-TEMPEL_RESPONS_200_DI_SINI
+{"data":{"id":10,"province_id":5,"code":"K119449","name":"Kota Uji","created_at":"2026-12-25T09:02:20.000000Z","updated_at":"2026-12-25T09:02:20.000000Z"}}
 ```
 
 ### Restore ditolak (409)
 
 ```json
-TEMPEL_RESPONS_409_DI_SINI
+{"message":"Province is deleted."}
 ```
