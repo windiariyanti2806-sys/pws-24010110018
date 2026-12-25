@@ -33,7 +33,9 @@ Route::middleware('auth:api')->group(function () {
         ->only(['index', 'show']);
     Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
     Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
-
+    Route::post('cities/{id}/restore', [CityController::class, 'restore'])
+        ->whereNumber('id')
+        ->middleware('can:restore-regions');
     Route::middleware('can:manage-regions')->group(function () {
         Route::apiResource('cities', CityController::class)
             ->except(['index', 'show']);
