@@ -28,3 +28,24 @@
 | POST | /api/districts | Tambah |
 | PUT, PATCH | /api/districts/{district} | Ubah |
 | DELETE | /api/districts/{district} | Hapus (soft delete) |
+
+## Tugas 3: JWT dan Hak Akses
+
+| Endpoint | Tanpa token | user | operator | admin |
+|---|---|---|---|---|
+| GET provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE provinces | 401 | 403 | 403 | boleh |
+| POST, PUT, PATCH, DELETE cities, districts | 401 | 403 | boleh | boleh |
+| POST restore cities, districts | 401 | 403 | 403 | boleh |
+
+### Restore berhasil (200)
+
+```json
+TEMPEL_RESPONS_200_DI_SINI
+```
+
+### Restore ditolak (409)
+
+```json
+TEMPEL_RESPONS_409_DI_SINI
+```
